@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Human Body Atelier is an interactive 3D anatomy explorer for schools."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Anatomy Atelier</title>
+  </head>
+  <body>
+    <main id="app">
+      <header class="topbar">
+        <button class="brand" id="reset-view" type="button" aria-label="Anatomy Atelier home">
+          <strong>Anatomy Atelier</strong>
+          <em>Learn anatomy like an artist</em>
+        </button>
+
+        <nav class="mode-tabs" aria-label="Learning modes">
+          <button class="active" type="button" id="explore-mode" data-mode="explore">Explore</button>
+          <button type="button" id="systems-mode" data-mode="systems">Systems</button>
+          <button type="button" id="lesson-mode" data-mode="lessons">Lessons</button>
+          <button type="button" id="library-mode" data-mode="library">Library</button>
+          <button type="button" id="teacher-mode" data-mode="notes">Notes</button>
+        </nav>
+
+        <div class="student-tools" aria-label="Search and profile">
+          <label class="search-box">
+            <span aria-hidden="true">Search</span>
+            <input id="organ-search" type="search" placeholder="Search organs, topics..." />
+          </label>
+          <span class="profile-mark" aria-label="Learner profile">NF</span>
+        </div>
+      </header>
+
+      <input id="labels-toggle" class="sr-only" type="checkbox" checked />
+
+      <section class="workspace">
+        <aside class="body-map" aria-label="Organ library">
+          <div class="panel-title">
+            <span>Organ Library</span>
+            <button id="save-current" type="button" aria-label="Save current organ" aria-pressed="false">Save</button>
+          </div>
+          <div id="part-list" class="part-list"></div>
+          <button id="view-all-organs" class="view-all" type="button">View all organs <span>-></span></button>
+        </aside>
+
+        <section class="viewer-stage" aria-label="Interactive 3D organ specimen">
+          <canvas id="body-canvas" aria-label="3D organ specimen"></canvas>
+          <div id="marker-layer" class="marker-layer" aria-hidden="false"></div>
+          <div id="hotspot-layer" class="hotspot-layer" aria-hidden="false"></div>
+
+          <nav class="viewer-tools" aria-label="Specimen tools">
+            <button id="tool-rotate" type="button" class="tool-button" data-tool="rotate">Rotate</button>
+            <button id="tool-zoom" type="button" class="tool-button" data-tool="zoom">Zoom</button>
+            <button id="tool-isolate" type="button" class="tool-button" data-tool="isolate">Isolate</button>
+            <button id="tool-cross-section" type="button" class="tool-button" data-tool="cross-section">Cross-section</button>
+            <button id="tool-layers" type="button" class="tool-button" data-tool="layers">Layers</button>
+            <button id="tool-compare" type="button" class="tool-button" data-tool="compare">Compare</button>
+            <button id="home-view" type="button" class="tool-button">Reset</button>
+          </nav>
+
+          <aside class="viewer-help">
+            <strong>Tip</strong>
+            <span>Drag to rotate</span>
+            <span>Scroll to zoom</span>
+            <span>Click a dot to learn more</span>
+          </aside>
+
+          <div class="view-caption">
+            <span>3D specimen · click a dot to explore</span>
+            <strong id="focus-label">Heart real 3D model</strong>
+          </div>
+
+          <button class="auto-rotate" id="auto-rotate-toggle" type="button" aria-pressed="true">
+            <span>Auto rotate</span>
+            <span class="switch on" aria-hidden="true"></span>
+          </button>
+          <input id="motion-toggle" class="sr-only" type="checkbox" checked />
+        </section>
+
+        <aside class="lesson-panel" aria-live="polite">
+          <div class="lesson-heading">
+            <div>
+              <div class="lesson-kicker" id="lesson-system">The Heart</div>
+              <h1 id="lesson-title">Heart</h1>
+              <p class="lesson-tagline" id="lesson-tagline">The tireless pump</p>
+            </div>
+            <img id="lesson-thumb" src="/anatomy/heart/organ.webp" alt="Heart anatomical illustration" />
+          </div>
+
+          <p id="lesson-summary"></p>
+
+          <div class="lesson-section">
+            <h2>Key Facts</h2>
+            <div id="fact-list" class="fact-list"></div>
+          </div>
+
+          <div class="lesson-grid">
+            <div>
+              <span>Location</span>
+              <strong id="lesson-location"></strong>
+            </div>
+            <div>
+              <span>Function</span>
+              <strong id="lesson-function"></strong>
+            </div>
+          </div>
+
+          <ul id="lesson-points" class="lesson-points"></ul>
+
+          <div class="teacher-card medical-card">
+            <span>Medical importance</span>
+            <p id="teacher-prompt"></p>
+          </div>
+
+          <div class="teacher-card did-you-know">
+            <span>Did you know</span>
+            <p id="did-you-know"></p>
+          </div>
+
+          <button id="view-lesson" class="lesson-button" type="button">View lesson <span>-></span></button>
+
+          <div class="action-row">
+            <button id="animate-part" type="button">Animate</button>
+            <button id="start-quiz" type="button">Quiz</button>
+            <button id="show-full-body" type="button">Compare</button>
+          </div>
+        </aside>
+      </section>
+
+      <section class="activity-strip" aria-label="Learning resources">
+        <article class="quote-card">
+          <span>Flower</span>
+          <strong>Learning is an act of curiosity.</strong>
+          <p>Keep exploring!</p>
+        </article>
+        <article>
+          <span>Microscopic View</span>
+          <strong id="resource-micro-title">Cardiac muscle tissue</strong>
+          <img id="resource-micro-image" src="/anatomy/heart/microscopic.webp" alt="Heart microscopic tissue view" />
+          <button id="resource-micro" type="button">Explore tissue <span>-></span></button>
+        </article>
+        <article>
+          <span>Compare Organs</span>
+          <strong id="resource-compare-title">Heart vs. brain</strong>
+          <img id="resource-compare-image" src="/anatomy/heart/compare.webp" alt="Heart anatomical comparison" />
+          <button id="resource-compare" type="button">Open comparison <span>-></span></button>
+        </article>
+        <article>
+          <span>Function Animation</span>
+          <strong id="resource-function-title">Circulates oxygenated blood</strong>
+          <img id="resource-function-image" src="/anatomy/heart/organ.webp" alt="Heart function illustration" />
+          <button id="resource-function" type="button">Play animation <span>-></span></button>
+        </article>
+        <article>
+          <span>Where It Works</span>
+          <strong id="resource-location-title">Cardiovascular</strong>
+          <img id="resource-location-image" src="/anatomy/heart/location.webp" alt="Heart location in body" />
+          <button id="resource-location" type="button">See the system <span>-></span></button>
+        </article>
+      </section>
+    </main>
+
+    <dialog id="content-dialog" class="content-dialog">
+      <button id="close-content" class="dialog-close" type="button" aria-label="Close">x</button>
+      <span id="content-kicker" class="lesson-kicker"></span>
+      <h2 id="content-title"></h2>
+      <div id="content-body" class="content-body"></div>
+    </dialog>
+
+    <dialog id="notes-dialog" class="content-dialog notes-dialog">
+      <button id="close-notes" class="dialog-close" type="button" aria-label="Close notes">x</button>
+      <span class="lesson-kicker">Class Notes</span>
+      <h2>Teacher Notes</h2>
+      <div class="notes-editor">
+        <label for="note-input">Note for the current organ</label>
+        <textarea id="note-input" rows="5" placeholder="Add a teaching note, question, or classroom reminder..."></textarea>
+        <button id="save-note" type="button">Save note</button>
+      </div>
+      <div id="notes-list" class="notes-list"></div>
+    </dialog>
+
+    <dialog id="quiz-dialog" class="quiz-dialog">
+      <button id="close-quiz" class="dialog-close" type="button" aria-label="Close quiz">x</button>
+      <span class="lesson-kicker">Quick Quiz</span>
+      <h2 id="quiz-title"></h2>
+      <p id="quiz-question"></p>
+      <div id="quiz-options" class="quiz-options"></div>
+      <p id="quiz-result" class="quiz-result"></p>
+    </dialog>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
